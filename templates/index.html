@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Management System</title>
+<style>
+  body{font-family:Verdana,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#17324d}
+  h1{border-bottom:4px solid #0b6e4f;padding-bottom:.5rem}
+  form{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
+  input{flex:1;padding:.5rem;border:1px solid #8aa}
+  button{padding:.5rem 1rem;background:#0b6e4f;color:#fff;border:0;cursor:pointer}
+  .del{background:#a32d2d}
+</style>
+<h1>Student Management System</h1>
+<form method="post" action="/add">
+  <input name="name" placeholder="Name" required>
+  <input name="course" placeholder="Course" required>
+  <button>Add student</button>
+</form>
+<h2>All students</h2>
+{% for id, name, course in students %}
+  <form method="post" action="/update/{{ id }}">
+    <input name="name" value="{{ name }}" required>
+    <input name="course" value="{{ course }}" required>
+    <button>Update</button>
+    <button class="del" formaction="/delete/{{ id }}">Delete</button>
+  </form>
+{% else %}
+  <p>No students yet. Add one above.</p>
+{% endfor %}
