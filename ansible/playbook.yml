@@ -1,0 +1,30 @@
+- name: Configure Student Management System environment
+  hosts: local
+  become: true
+  vars:
+    app_dir: /opt/student-app
+  tasks:
+    - name: Install system dependencies
+      ansible.builtin.apt:
+        name: [python3-venv, curl]
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Create application directories
+      ansible.builtin.file:
+        path: "{{ app_dir }}/data"
+        state: directory
+        mode: "0755"
+
+    - name: Install Python packages in a virtual environment
+      ansible.builtin.pip:
+        requirements: "{{ playbook_dir }}/../requirements.txt"
+        virtualenv: "{{ app_dir }}/venv"
+        virtualenv_command: python3 -m venv
+
+    - name: Write application environment file
+      ansible.builtin.copy:
+        dest: "{{ app_dir }}/app.env"
+        content: "DB_PATH={{ app_dir }}/data/students.db\n"
+        mode: "0644"
